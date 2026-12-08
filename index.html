@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decor8 Interiors — Home Furnishing &amp; Interior Design</title>
+<meta name="description" content="Decor8's online product catalogue — woodwork, modular kitchens, wall paneling, false ceilings, aluminium framework and blinds. Call, WhatsApp or request a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout concept: sticky slim header; full-bleed photographic hero;
+     one catalogue card per category (each can hold many photos, opened
+     with "View More"); per-category quote drawer (call / WhatsApp / form). */
+  :root{
+    --bg:#EDE2CF;
+    --surface:#FBF5EA;
+    --surface-2:#E2D1B3;
+    --ink:#2A1C10;
+    --ink-soft:#6E5A41;
+    --ink-faint:#9C8868;
+    --accent:#5B3A1E;
+    --accent-ink:#FBF2E4;
+    --line:#D7C19B;
+    --good:#3F5A3A;
+    --good-bg:#DCE6D5;
+    --grain-opacity:.05;
+    --grain-blend:multiply;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1B140D; --surface:#271D14; --surface-2:#332518;
+      --ink:#F1E4D0; --ink-soft:#C6AE87; --ink-faint:#8C765A;
+      --accent:#D2A060; --accent-ink:#1B140D; --line:#45331F;
+      --good:#9ED190; --good-bg:#2A3626;
+      --grain-opacity:.09; --grain-blend:overlay;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1B140D; --surface:#271D14; --surface-2:#332518;
+    --ink:#F1E4D0; --ink-soft:#C6AE87; --ink-faint:#8C765A;
+    --accent:#D2A060; --accent-ink:#1B140D; --line:#45331F;
+    --good:#9ED190; --good-bg:#2A3626;
+    --grain-opacity:.09; --grain-blend:overlay;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans',system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    position:relative;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:600;
+    letter-spacing:-.01em;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  .grain{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:var(--grain-opacity);
+    mix-blend-mode:var(--grain-blend);
+  }
+  .gutter{padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));}
+
+  a{color:inherit}
+  button{font-family:inherit}
+
+  header{
+    position:sticky; top:0; z-index:10;
+    background:var(--surface); border-bottom:1px solid var(--line);
+  }
+  .header-in{
+    max-width:1080px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;
+    padding-block:.8rem; gap:1rem;
+  }
+  .logo{font-family:'Fraunces',serif; font-weight:700; font-size:1.3rem; letter-spacing:-.02em; display:flex; align-items:center; gap:.4rem;}
+  .logo .dot{color:var(--accent)}
+  nav{display:flex; gap:1.3rem; font-size:.88rem;}
+  nav a{text-decoration:none; color:var(--ink-soft); white-space:nowrap;}
+  nav a:hover{color:var(--accent)}
+  @media (max-width:640px){ nav{display:none} }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+    border-radius:3px; padding:.62rem 1.1rem; font-size:.86rem; font-weight:600;
+    border:1px solid transparent; cursor:pointer; text-decoration:none; line-height:1;
+  }
+  .btn-solid{background:var(--accent); color:var(--accent-ink);}
+  .btn-solid:hover{filter:brightness(1.07)}
+  .btn-line{background:transparent; border-color:var(--ink); color:var(--ink);}
+  .btn-line:hover{background:var(--surface-2)}
+  .btn-ghost{background:var(--surface-2); color:var(--ink);}
+  .btn-sm{padding:.45rem .75rem; font-size:.78rem}
+  .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+
+  .hero{
+    position:relative;
+    background-image:linear-gradient(0deg, rgba(20,13,6,.62), rgba(20,13,6,.4)), url('img/wall-paneling-stone-niche.jpg');
+    background-size:cover; background-position:center 38%;
+    color:#FBF2E4;
+    min-height:min(72vh,560px);
+    display:flex; align-items:flex-end;
+  }
+  .hero-in{max-width:1080px; margin:0 auto; width:100%; padding-block:3rem 2.6rem;}
+  .eyebrow{font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:#E7C891; margin:0 0 .8rem;}
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem); margin:0 0 .7rem; color:#FBF2E4; max-width:14ch;}
+  .hero p{max-width:46ch; color:#E9DECA; margin:0 0 1.5rem; font-size:1rem;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:.7rem;}
+
+  main{max-width:1080px; margin:0 auto; padding-block:3rem; position:relative; z-index:1;}
+  section + section{margin-top:3.4rem;}
+  .section-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.6rem 1rem; margin-bottom:1.3rem;}
+  .section-head h2{font-size:1.5rem; margin:0;}
+  .section-head p{margin:.2rem 0 0; color:var(--ink-soft); font-size:.92rem;}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.3rem;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:4px; overflow:hidden; display:flex; flex-direction:column;}
+  .card .shot{aspect-ratio:4/3; width:100%; overflow:hidden; background:var(--surface-2); position:relative;}
+  .card img{width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in;}
+  .card .badge{
+    position:absolute; top:.6rem; left:.6rem; background:rgba(27,20,13,.72); color:#F1E4D0;
+    font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; font-weight:600;
+    padding:.28rem .55rem; border-radius:3px;
+  }
+  .card .count{
+    position:absolute; bottom:.6rem; right:.6rem; background:rgba(27,20,13,.72); color:#F1E4D0;
+    font-size:.72rem; font-weight:600; padding:.22rem .5rem; border-radius:3px;
+  }
+  .card-body{padding:1rem 1.1rem 1.1rem; display:flex; flex-direction:column; gap:.55rem; flex:1;}
+  .card-body h3{font-size:1.05rem; margin:0;}
+  .card-body p{margin:0; font-size:.86rem; color:var(--ink-soft); flex:1;}
+  .card-foot{display:flex; gap:.55rem; margin-top:.2rem;}
+  .card-foot .btn{flex:1}
+
+  .svc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:1.1rem;}
+  .svc{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:1.1rem;}
+  .svc h3{font-size:1rem; margin:0 0 .4rem;}
+  .svc p{margin:0; font-size:.84rem; color:var(--ink-soft);}
+
+  .about{display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center;}
+  .about img{width:100%; border-radius:4px; aspect-ratio:4/3; object-fit:cover;}
+  .about .stat-row{display:flex; gap:1.6rem; margin-top:1.2rem;}
+  .stat b{display:block; font-family:'Fraunces',serif; font-size:1.5rem; color:var(--accent);}
+  .stat span{font-size:.78rem; color:var(--ink-soft);}
+  @media (max-width:760px){ .about{grid-template-columns:1fr;} }
+
+  .contact{display:grid; grid-template-columns:1fr 1fr; gap:1.6rem;}
+  .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:1.4rem;}
+  .contact-card h3{margin:0 0 .3rem; font-size:1.05rem;}
+  .contact-row{display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.6rem 0; border-top:1px solid var(--line);}
+  .contact-row:first-of-type{border-top:none; margin-top:.6rem;}
+  .contact-row .label{font-size:.78rem; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em;}
+  .contact-row .value{font-weight:600; font-size:.95rem; font-variant-numeric:tabular-nums;}
+  @media (max-width:760px){ .contact{grid-template-columns:1fr;} }
+
+  footer{border-top:1px solid var(--line); margin-top:3.4rem; padding-block:1.6rem 2.2rem; background:var(--surface);}
+  .footer-in{max-width:1080px; margin:0 auto; display:flex; flex-wrap:wrap; gap:.8rem; justify-content:space-between; font-size:.82rem; color:var(--ink-soft);}
+
+  .copyline{display:flex; align-items:center; gap:.6rem; background:var(--surface-2); border:1px solid var(--line); border-radius:4px; padding:.6rem .8rem;}
+  .copyline .num{font-weight:700; font-variant-numeric:tabular-nums; flex:1; font-size:.95rem; user-select:all;}
+  .copybtn{background:transparent; border:1px solid var(--line); border-radius:3px; padding:.3rem .55rem; font-size:.75rem; cursor:pointer; color:var(--ink);}
+  .copybtn:hover{background:var(--surface)}
+  .copied{color:var(--good)}
+
+  .veil{position:fixed; inset:0; background:rgba(16,11,6,.55); z-index:40; display:flex; align-items:flex-end; justify-content:center;}
+  .veil[hidden]{display:none}
+  @media (min-width:720px){ .veil{align-items:center;} }
+  .drawer{background:var(--surface); width:100%; max-width:460px; max-height:92vh; overflow-y:auto; border-radius:10px 10px 0 0; padding:1.4rem 1.3rem; border:1px solid var(--line); border-bottom:none;}
+  @media (min-width:720px){ .drawer{border-radius:10px; border-bottom:1px solid var(--line);} }
+  .drawer-head{display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.9rem;}
+  .drawer-head h3{margin:0 0 .15rem; font-size:1.15rem;}
+  .drawer-head p{margin:0; font-size:.8rem; color:var(--ink-soft);}
+  .drawer .close{background:none; border:none; font-size:1.3rem; line-height:1; color:var(--ink-soft); cursor:pointer; padding:.1rem .3rem;}
+  .quick-row{display:flex; gap:.6rem; margin-bottom:1.1rem;}
+  .quick-row .btn{flex:1}
+  .divider{display:flex; align-items:center; gap:.7rem; margin:1.1rem 0; color:var(--ink-faint); font-size:.76rem; text-transform:uppercase; letter-spacing:.06em;}
+  .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--line);}
+  label{display:block; font-size:.78rem; font-weight:600; color:var(--ink-soft); margin-bottom:.3rem;}
+  .field{margin-bottom:.85rem;}
+  input,textarea{width:100%; padding:.6rem .7rem; border:1px solid var(--line); border-radius:4px; background:var(--bg); color:var(--ink); font-size:.92rem; font-family:inherit;}
+  .send-row{display:flex; gap:.6rem; margin-top:.3rem;}
+  .send-row .btn{flex:1}
+  .note{font-size:.76rem; color:var(--ink-faint); margin-top:.8rem; line-height:1.5;}
+  .success{display:none; background:var(--good-bg); color:var(--good); border-radius:4px; padding:.8rem .9rem; font-size:.84rem; margin-top:.9rem;}
+  .success.show{display:block}
+
+  .lightbox{position:fixed; inset:0; background:rgba(10,7,4,.94); z-index:50; display:flex; align-items:center; justify-content:center; padding:2.2rem 1rem; flex-direction:column; gap:1rem;}
+  .lightbox[hidden]{display:none}
+  .lightbox .stage{position:relative; display:flex; align-items:center; justify-content:center; width:100%; flex:1; min-height:0;}
+  .lightbox img{max-width:100%; max-height:100%; border-radius:4px; object-fit:contain;}
+  .lightbox .cap{color:#F1E4D0; font-size:.85rem; text-align:center; max-width:60ch;}
+  .lightbox button.close{position:absolute; top:max(1rem, env(safe-area-inset-top,0px)); right:max(1rem, env(safe-area-inset-right,0px)); background:rgba(255,255,255,.12); border:none; color:#fff; width:2.3rem; height:2.3rem; border-radius:50%; font-size:1.2rem; cursor:pointer; z-index:5;}
+  .lightbox .nav-btn{position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.14); border:none; color:#fff; width:2.6rem; height:2.6rem; border-radius:50%; font-size:1.3rem; cursor:pointer; z-index:5;}
+  .lightbox .prev{left:.6rem} .lightbox .next{right:.6rem}
+  .lightbox .counter{color:#C6AE87; font-size:.78rem;}
+
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <div class="header-in gutter">
+    <div class="logo">Decor8<span class="dot">.</span></div>
+    <nav>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-solid btn-sm" href="#contact">Enquire</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in gutter">
+    <p class="eyebrow">Home Furnishing &amp; Interior Design</p>
+    <h1>Spaces finished in warm wood, stone and light.</h1>
+    <p>Decor8 designs and executes modular kitchens, woodwork, wall paneling, false ceilings and soft furnishings for homes and offices — from first sketch to final install.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#catalogue">View Catalogue</a>
+      <a class="btn btn-line" style="border-color:#F1E4D0" href="#contact">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<main class="gutter">
+
+  <section id="catalogue">
+    <div class="section-head">
+      <div>
+        <h2>Our Work</h2>
+        <p>Tap View More to see every photo in a category, or Get Quote to enquire.</p>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="services">
+    <div class="section-head"><div><h2>Services</h2><p>What we handle end to end.</p></div></div>
+    <div class="svc-grid">
+      <div class="svc"><h3>Design &amp; 3D Visualisation</h3><p>Layout planning, material boards and renders before a single panel is cut.</p></div>
+      <div class="svc"><h3>Woodwork &amp; Carpentry</h3><p>Wardrobes, TV units, wall paneling and custom furniture in factory-finish laminate or veneer.</p></div>
+      <div class="svc"><h3>Modular Kitchens</h3><p>Shutters, hardware and countertops sized and fitted to your kitchen's exact layout.</p></div>
+      <div class="svc"><h3>False Ceilings &amp; Lighting</h3><p>Gypsum and panel ceilings with cove and spot lighting layouts.</p></div>
+      <div class="svc"><h3>Aluminium &amp; Glass Work</h3><p>Partitions, sliding doors and window systems for homes, clinics and offices.</p></div>
+      <div class="svc"><h3>Blinds &amp; Soft Furnishing</h3><p>Roller, wooden venetian and zebra blinds, curtains and upholstery.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head"><div><h2>About Decor8</h2></div></div>
+    <div class="about">
+      <img src="img/kitchen-mauve-glass-thumb.jpg" alt="A Decor8 modular kitchen installation in mauve high-gloss finish">
+      <div>
+        <p>Decor8 is a home furnishing and interior design studio delivering complete fit-outs — woodwork, kitchens, paneling, ceilings and soft furnishings — for homes, clinics and offices. Every project runs from design through site execution under one team, so finishes match the plan.</p>
+        <div class="stat-row">
+          <div class="stat"><b>7</b><span>Work categories</span></div>
+          <div class="stat"><b>End-to-end</b><span>Design to install</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head"><div><h2>Get a Quote</h2><p>Call, WhatsApp, or send your details — whichever is easiest.</p></div></div>
+    <div class="contact">
+      <div class="contact-card">
+        <h3>Talk to us directly</h3>
+        <p style="color:var(--ink-soft); font-size:.86rem; margin:0 0 .9rem;">Fastest for an urgent or on-site requirement.</p>
+        <div class="copyline" style="margin-bottom:.6rem;">
+          <span class="num" id="phoneText">+91 94539 79477</span>
+          <button class="copybtn" data-copy="+919453979477" data-label="phoneText">Copy</button>
+        </div>
+        <div class="quick-row" style="margin-bottom:0;">
+          <a class="btn btn-ghost btn-sm" href="tel:+919453979477">Call</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/919453979477?text=Hi%20Decor8%2C%20I%27d%20like%20a%20quote.">WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Or write to us</h3>
+        <p style="color:var(--ink-soft); font-size:.86rem; margin:0 0 .9rem;">We reply within a business day.</p>
+        <div class="copyline">
+          <span class="num" id="mailText" style="font-size:.86rem;">decor8lko@gmail.com</span>
+          <button class="copybtn" data-copy="decor8lko@gmail.com" data-label="mailText">Copy</button>
+        </div>
+        <div class="contact-row">
+          <span class="label">Studio</span>
+          <span class="value" style="font-weight:600; font-size:.86rem;">Lucknow, Uttar Pradesh</span>
+        </div>
+        <button class="btn btn-solid btn-sm" style="margin-top:.9rem; width:100%;" id="generalQuoteBtn">Request a Quote</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-in gutter">
+    <span>&copy; <span id="year"></span> Decor8 Interiors</span>
+    <span>Woodwork &middot; Kitchens &middot; Paneling &middot; Ceilings &middot; Blinds &middot; Aluminium</span>
+  </div>
+</footer>
+
+<div class="veil" id="veil" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawerTitle">Get a Quote</h3>
+        <p id="drawerSub">Tell us roughly what you need.</p>
+      </div>
+      <button class="close" id="drawerClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="quick-row">
+      <a class="btn btn-ghost" href="tel:+919453979477">Call +91 94539 79477</a>
+      <a class="btn btn-ghost" target="_blank" rel="noopener" id="waQuick" href="#">WhatsApp</a>
+    </div>
+    <div class="divider">or send your details</div>
+    <form id="quoteForm">
+      <div class="field"><label for="qName">Your name</label><input id="qName" required autocomplete="name"></div>
+      <div class="field"><label for="qQty">Approx. quantity / area</label><input id="qQty" placeholder="e.g. 1 kitchen, 120 sq.ft, 3 windows" required></div>
+      <div class="field"><label for="qContact">Phone or email</label><input id="qContact" required autocomplete="tel" placeholder="Where we should reply"></div>
+      <div class="send-row"><button type="submit" class="btn btn-solid">Send Enquiry</button></div>
+    </form>
+    <div class="success" id="qSuccess"></div>
+    <p class="note" id="drawerNote">Sending opens a WhatsApp chat and an email draft with your details filled in — just hit send. Or call/WhatsApp the number above directly.</p>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="close" id="lbClose" aria-label="Close">&times;</button>
+  <div class="stage">
+    <button class="nav-btn prev" id="lbPrev" aria-label="Previous image">&#8249;</button>
+    <img id="lbImg" src="" alt="">
+    <button class="nav-btn next" id="lbNext" aria-label="Next image">&#8250;</button>
+  </div>
+  <div class="cap" id="lbCap"></div>
+  <div class="counter" id="lbCount"></div>
+</div>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /*
+    CATALOGUE: one entry per category. Each entry's "images" array can hold
+    any number of photos — add more objects to it as you shoot more work in
+    that category; it will NOT create a new card, it just adds to "View More".
+  */
+  var CATALOGUE = [
+    {
+      id:'modular-kitchen', label:'Modular Kitchen',
+      desc:'Shutters, hardware and countertops sized and fitted to your kitchen\'s exact layout.',
+      images:[
+        {file:'kitchen-yellow-brown', caption:'High-gloss L-shaped kitchen in yellow and brown with a granite top.'},
+        {file:'kitchen-mauve-glass', caption:'Mauve high-gloss shutters with smoked-glass display units.'}
+      ]
+    },
+    {
+      id:'woodwork', label:'Woodwork',
+      desc:'Wardrobes, consoles, wall units and custom furniture in factory-finish laminate or veneer.',
+      images:[
+        {file:'wall-paneling-stone-niche', caption:'Stone-finish wall paneling with a lit display niche and console.'},
+        {file:'tv-unit-open-shelf', caption:'Open-cube wood-finish TV unit with concrete-look backdrop.'},
+        {file:'blinds-wooden-venetian', caption:'Natural pine venetian blinds across a wood-panelled bay.'}
+      ]
+    },
+    {
+      id:'wall-paneling', label:'Wall Paneling',
+      desc:'Stone, textured and laminate wall cladding with lighting detail.',
+      images:[
+        {file:'wall-paneling-stone-niche', caption:'Dark stone-finish wall paneling with a lit display niche.'},
+        {file:'tv-unit-living-room', caption:'Feature wall paneling built around a wall-mounted TV unit.'}
+      ]
+    },
+    {
+      id:'tv-cabinets', label:'TV Cabinets',
+      desc:'Wall-mounted and floor units built around the TV, in a finish to match the room.',
+      images:[
+        {file:'tv-unit-living-room', caption:'Wall-mounted TV unit in charcoal and white.'},
+        {file:'tv-unit-open-shelf', caption:'Open-shelf TV unit for display and AV storage.'}
+      ]
+    },
+    {
+      id:'aluminum-framework', label:'Aluminum Framework',
+      desc:'Partitions, sliding doors and window systems for homes, clinics and offices.',
+      images:[
+        {file:'aluminium-partition', caption:'Slim-profile aluminium-glass partition for a clinic fit-out.'}
+      ]
+    },
+    {
+      id:'blinds', label:'Blinds',
+      desc:'Roller, wooden venetian and zebra blinds fitted and finished on site.',
+      images:[
+        {file:'blinds-roller-beige', caption:'Beige roller blinds fitted across a full window run.'},
+        {file:'blinds-wooden-venetian', caption:'Natural pine slat venetian blinds.'}
+      ]
+    },
+    {
+      id:'panel-false-ceiling', label:'Panel False Ceilings',
+      desc:'Gypsum and panel ceilings with cove and spot lighting layouts.',
+      images:[
+        {file:'false-ceiling-wood-panel', caption:'Wood-finish panel ceiling with recessed track spotlighting.'}
+      ]
+    }
+  ];
+
+  // ---- grid ----
+  var gridEl = document.getElementById('grid');
+  function renderGrid(){
+    gridEl.innerHTML = CATALOGUE.map(function(c){
+      var cover = c.images[0];
+      return '<div class="card">'+
+        '<div class="shot">'+
+          '<span class="badge">'+c.label+'</span>'+
+          (c.images.length>1 ? '<span class="count">'+c.images.length+' photos</span>' : '')+
+          '<img loading="lazy" data-cat="'+c.id+'" src="img/'+cover.file+'-thumb.jpg" alt="'+c.label+'">'+
+        '</div>'+
+        '<div class="card-body">'+
+          '<h3>'+c.label+'</h3>'+
+          '<p>'+c.desc+'</p>'+
+          '<div class="card-foot">'+
+            '<button class="btn btn-ghost btn-sm" data-view="'+c.id+'">View More</button>'+
+            '<button class="btn btn-solid btn-sm" data-quote="'+c.id+'">Get Quote</button>'+
+          '</div>'+
+        '</div>'+
+      '</div>';
+    }).join('');
+  }
+  renderGrid();
+
+  // ---- lightbox gallery ----
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+  var galleryImages = [], galleryIndex = 0;
+
+  function openGallery(catId, startIndex){
+    var cat = CATALOGUE.filter(function(c){return c.id===catId;})[0];
+    if(!cat) return;
+    galleryImages = cat.images; galleryIndex = startIndex || 0;
+    showGalleryImage();
+    lb.hidden = false;
+  }
+  function showGalleryImage(){
+    var img = galleryImages[galleryIndex];
+    lbImg.src = 'img/'+img.file+'.jpg'; lbImg.alt = img.caption;
+    lbCap.textContent = img.caption;
+    lbCount.textContent = galleryImages.length>1 ? (galleryIndex+1)+' / '+galleryImages.length : '';
+  }
+  document.getElementById('lbPrev').addEventListener('click', function(){
+    galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length; showGalleryImage();
+  });
+  document.getElementById('lbNext').addEventListener('click', function(){
+    galleryIndex = (galleryIndex + 1) % galleryImages.length; showGalleryImage();
+  });
+  document.getElementById('lbClose').addEventListener('click', function(){ lb.hidden = true; lbImg.src=''; });
+  lb.addEventListener('click', function(e){ if(e.target===lb){ lb.hidden = true; lbImg.src=''; } });
+
+  gridEl.addEventListener('click', function(e){
+    var img = e.target.closest('img[data-cat]');
+    if(img){ openGallery(img.getAttribute('data-cat'), 0); return; }
+    var vb = e.target.closest('[data-view]');
+    if(vb){ openGallery(vb.getAttribute('data-view'), 0); return; }
+    var qb = e.target.closest('[data-quote]');
+    if(qb){ openDrawer(qb.getAttribute('data-quote')); }
+  });
+
+  // ---- quote drawer ----
+  var veil = document.getElementById('veil');
+  var drawerTitle = document.getElementById('drawerTitle');
+  var drawerSub = document.getElementById('drawerSub');
+  var waQuick = document.getElementById('waQuick');
+  var form = document.getElementById('quoteForm');
+  var success = document.getElementById('qSuccess');
+  var currentCat = null;
+
+  function openDrawer(catId){
+    currentCat = catId ? CATALOGUE.filter(function(c){return c.id===catId;})[0] : null;
+    drawerTitle.textContent = 'Get a Quote';
+    drawerSub.textContent = currentCat ? currentCat.label : 'Tell us roughly what you need.';
+    waQuick.href = 'https://wa.me/919453979477?text=' + encodeURIComponent('Hi Decor8, I would like a quote' + (currentCat ? ' for: ' + currentCat.label : '') + '.');
+    form.reset(); form.hidden = false; success.className='success';
+    veil.hidden = false;
+    document.getElementById('qName').focus();
+  }
+  function closeDrawer(){ veil.hidden = true; }
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  veil.addEventListener('click', function(e){ if(e.target===veil) closeDrawer(); });
+  document.getElementById('generalQuoteBtn').addEventListener('click', function(){ openDrawer(null); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ closeDrawer(); if(!lb.hidden){ lb.hidden=true; lbImg.src=''; } }
+    if(!lb.hidden){
+      if(e.key==='ArrowLeft') document.getElementById('lbPrev').click();
+      if(e.key==='ArrowRight') document.getElementById('lbNext').click();
+    }
+  });
+
+  // ---- copy buttons ----
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.copybtn'); if(!b) return;
+    var text = b.getAttribute('data-copy');
+    var done = function(){ var old=b.textContent; b.textContent='Copied'; b.classList.add('copied'); setTimeout(function(){ b.textContent=old; b.classList.remove('copied'); },1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackSelect(b.getAttribute('data-label')); });
+    } else { fallbackSelect(b.getAttribute('data-label')); }
+  });
+  function fallbackSelect(id){
+    var el = document.getElementById(id); if(!el) return;
+    var range = document.createRange(); range.selectNode(el);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  }
+
+  // ---- form submit: opens a WhatsApp chat + an email draft, both pre-filled ----
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('qName').value.trim();
+    var qty = document.getElementById('qQty').value.trim();
+    var contact = document.getElementById('qContact').value.trim();
+    if(!name || !qty || !contact) return;
+
+    var itemLine = currentCat ? currentCat.label : 'General enquiry';
+    var subject = encodeURIComponent('Quote request: ' + itemLine);
+    var body = encodeURIComponent(
+      'Item: ' + itemLine + '\n' +
+      'Name: ' + name + '\n' +
+      'Approx quantity/area: ' + qty + '\n' +
+      'Contact: ' + contact
+    );
+    var mailto = 'mailto:decor8lko@gmail.com?subject=' + subject + '&body=' + body;
+    var wa = 'https://wa.me/919453979477?text=' + encodeURIComponent(
+      'Hi Decor8, enquiry for ' + itemLine + '.\nName: ' + name + '\nApprox quantity/area: ' + qty + '\nContact: ' + contact
+    );
+
+    form.hidden = true;
+    success.className = 'success show';
+    success.innerHTML = 'Thanks, ' + name.split(' ')[0] + ' — your enquiry is ready to send.<br>' +
+      '<div class="send-row" style="margin-top:.7rem;">' +
+      '<a class="btn btn-solid btn-sm" href="'+wa+'" target="_blank" rel="noopener">Send via WhatsApp</a>' +
+      '<a class="btn btn-ghost btn-sm" href="'+mailto+'">Send via Email</a>' +
+      '</div>';
+
+    // Best-effort: also open the WhatsApp chat straight away. Browsers can
+    // block a second popup, so the buttons above are the reliable fallback.
+    try{ window.open(wa, '_blank'); }catch(err){}
+  });
+})();
+</script>
+</body>
+</html>
